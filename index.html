@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBERSEC CLUB // CLASSIFIED ACCESS</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --terminal-green: #00ff41;
+            --dark-bg: #0a0e27;
+            --darker-bg: #050813;
+            --red-alert: #ff0055;
+            --cyan-accent: #00d9ff;
+            --warning-yellow: #ffff00;
+        }
+
+        body {
+            background: var(--darker-bg);
+            color: var(--terminal-green);
+            font-family: 'JetBrains Mono', monospace;
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+
+        /* Scanline effect */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 255, 65, 0.03) 0px,
+                transparent 2px,
+                transparent 4px
+            );
+            pointer-events: none;
+            z-index: 9999;
+            animation: flicker 0.15s infinite;
+        }
+
+        /* Grid background */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 65, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 65, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.95; }
+        }
+
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(2px, -2px); }
+            60% { transform: translate(-2px, -2px); }
+            80% { transform: translate(2px, 2px); }
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            border: 2px solid var(--terminal-green);
+            padding: 30px;
+            margin-bottom: 40px;
+            background: rgba(10, 14, 39, 0.9);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+            position: relative;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        header::before {
+            content: "▶";
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: var(--red-alert);
+            font-size: 12px;
+            animation: blink 1s infinite;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px var(--terminal-green);
+            animation: glitch 5s infinite;
+        }
+
+        .subtitle {
+            color: var(--cyan-accent);
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            margin-top: 10px;
+        }
+
+        .classified-banner {
+            background: var(--red-alert);
+            color: black;
+            padding: 8px 20px;
+            display: inline-block;
+            font-weight: bold;
+            margin-top: 15px;
+            letter-spacing: 2px;
+            animation: blink 2s infinite;
+        }
+
+        /* Sections */
+        .section {
+            border-left: 3px solid var(--terminal-green);
+            padding-left: 30px;
+            margin-bottom: 50px;
+            position: relative;
+            animation: fadeInUp 1s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.4s; }
+        .section:nth-child(4) { animation-delay: 0.6s; }
+        .section:nth-child(5) { animation-delay: 0.8s; }
+
+        .section::before {
+            content: "//";
+            position: absolute;
+            left: -12px;
+            top: 0;
+            color: var(--cyan-accent);
+        }
+
+        h2 {
+            color: var(--warning-yellow);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        p, li {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        /* Meeting schedule */
+        .meeting-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .meeting-card {
+            border: 1px solid var(--terminal-green);
+            padding: 20px;
+            background: rgba(0, 255, 65, 0.05);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .meeting-card:hover {
+            background: rgba(0, 255, 65, 0.1);
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.4);
+            transform: translateY(-5px);
+        }
+
+        .meeting-card::before {
+            content: ">";
+            position: absolute;
+            left: 5px;
+            top: 5px;
+            color: var(--red-alert);
+        }
+
+        .meeting-date {
+            color: var(--cyan-accent);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .meeting-topic {
+            color: var(--terminal-green);
+            margin-bottom: 8px;
+        }
+
+        /* Challenge preview */
+        .challenge-box {
+            border: 2px dashed var(--red-alert);
+            padding: 30px;
+            margin-top: 20px;
+            background: rgba(255, 0, 85, 0.05);
+            position: relative;
+        }
+
+        .challenge-box::before {
+            content: "⚠ CHALLENGE PREVIEW ⚠";
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--darker-bg);
+            padding: 0 10px;
+            color: var(--red-alert);
+            font-weight: bold;
+        }
+
+        .challenge-title {
+            color: var(--red-alert);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .code-snippet {
+            background: rgba(0, 0, 0, 0.6);
+            border-left: 3px solid var(--cyan-accent);
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier Prime', monospace;
+            overflow-x: auto;
+        }
+
+        /* Goal list */
+        ul {
+            list-style: none;
+        }
+
+        ul li::before {
+            content: "█ ";
+            color: var(--cyan-accent);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* Terminal prompt */
+        .terminal-prompt {
+            color: var(--cyan-accent);
+            margin-top: 30px;
+            font-size: 0.9rem;
+        }
+
+        .terminal-prompt::before {
+            content: "root@cybersec-club:~$ ";
+            color: var(--warning-yellow);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 2px solid var(--terminal-green);
+            padding-top: 30px;
+            margin-top: 60px;
+            text-align: center;
+            color: var(--cyan-accent);
+        }
+
+        .access-code {
+            display: inline-block;
+            background: rgba(0, 217, 255, 0.1);
+            border: 1px solid var(--cyan-accent);
+            padding: 15px 30px;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+        }
+
+        /* Glitch effect on hover */
+        .glitch-hover:hover {
+            animation: glitch 0.3s infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+                letter-spacing: 4px;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .meeting-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="glitch-hover">CYBERSEC CLUB</h1>
+            <div class="subtitle">// ETHICAL HACKING | PENETRATION TESTING | SECURITY OPS</div>
+            <div class="classified-banner">⚠ AUTHORIZED PERSONNEL ONLY ⚠</div>
+        </header>
+
+        <div class="section">
+            <h2>[ MISSION OBJECTIVE ]</h2>
+            <p>This isn't your typical "watch tutorials and take notes" club. We're building a hands-on cybersecurity training ground where you'll:</p>
+            <ul>
+                <li>Master ethical hacking techniques in a controlled environment</li>
+                <li>Exploit vulnerabilities, crack systems, and defend networks</li>
+                <li>Work through CTF (Capture The Flag) challenges</li>
+                <li>Use industry-standard penetration testing tools</li>
+                <li>Compete against each other in security scenarios</li>
+                <li>Build real-world skills that matter</li>
+            </ul>
+            <p>Every session is practical. Every challenge is hands-on. No boring lectures—just you, the tools, and the lab.</p>
+        </div>
+
+        <div class="section">
+            <h2>[ DEPLOYMENT SCHEDULE ]</h2>
+            <div class="meeting-grid">
+                <div class="meeting-card">
+                    <div class="meeting-date">SESSION 01 // FEB 12</div>
+                    <div class="meeting-topic"><strong>TOPIC:</strong> Lab Orientation & Network Reconnaissance</div>
+                    <p>Introduction to the lab environment, basic scanning tools, and enumeration techniques.</p>
+                </div>
+
+                <div class="meeting-card">
+                    <div class="meeting-date">SESSION 02 // FEB 19</div>
+                    <div class="meeting-topic"><strong>TOPIC:</strong> Web Application Exploitation</div>
+                    <p>SQL injection, XSS attacks, and common web vulnerabilities. Hands-on exploitation of intentionally vulnerable web apps.</p>
+                </div>
+
+                <div class="meeting-card">
+                    <div class="meeting-date">SESSION 03 // FEB 26</div>
+                    <div class="meeting-topic"><strong>TOPIC:</strong> Password Cracking & Hash Analysis</div>
+                    <p>Understanding cryptographic hashes, using John the Ripper, Hashcat, and rainbow tables to crack passwords.</p>
+                </div>
+
+                <div class="meeting-card">
+                    <div class="meeting-date">SESSION 04 // MAR 05</div>
+                    <div class="meeting-topic"><strong>TOPIC:</strong> Network Penetration Testing</div>
+                    <p>Port scanning, service enumeration, privilege escalation, and lateral movement within networks.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>[ FIRST CHALLENGE PREVIEW ]</h2>
+            <div class="challenge-box">
+                <div class="challenge-title">CHALLENGE 01: "THE BACKDOOR"</div>
+                <p>You've intercepted encrypted network traffic from a suspicious server. Your mission: decrypt the message, locate the hidden backdoor, and extract the flag.</p>
+                
+                <div class="code-snippet">
+<strong style="color: #00d9ff;">ENCRYPTED PAYLOAD:</strong>
+4a47567a63334e6c593356796158523563334e6c64484e6c59334a6c64484e6c593352
+</div>
+
+                <p><strong>Objectives:</strong></p>
+                <ul>
+                    <li>Decode the encrypted payload</li>
+                    <li>Identify the vulnerability type</li>
+                    <li>Extract the hidden flag</li>
+                </ul>
+
+                <p style="color: #ff0055; margin-top: 15px;">⚠ Tools allowed: Anything in the lab. Creativity encouraged.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>[ LAB SPECIFICATIONS ]</h2>
+            <p>The lab is fully equipped with:</p>
+            <ul>
+                <li>Isolated virtual network environment (completely safe, no external access)</li>
+                <li>Pre-configured vulnerable machines for practice</li>
+                <li>Kali Linux workstations with full penetration testing suite</li>
+                <li>Network packet capture and analysis tools</li>
+                <li>Custom challenge servers and CTF infrastructure</li>
+                <li>Real-time monitoring and scoring system</li>
+            </ul>
+            <p>Everything runs in a sandboxed environment. Break things, learn from it, repeat.</p>
+        </div>
+
+        <div class="section">
+            <h2>[ ACCESS REQUIREMENTS ]</h2>
+            <p>This club is for those who want to actually learn and compete. If you're interested:</p>
+            <ul>
+                <li>Reply to confirm your attendance</li>
+                <li>Suggest any tools, techniques, or challenges you want to explore</li>
+                <li>Come ready to think critically and solve problems</li>
+            </ul>
+            
+            <div class="terminal-prompt">JOIN THE TEAM</div>
+        </div>
+
+        <footer>
+            <p>CYBERSEC CLUB // BUILDING DEFENDERS, NOT JUST HACKERS</p>
+            <div class="access-code">ACCESS CODE: SEC-2026-ALPHA</div>
+            <p style="margin-top: 20px; font-size: 0.9rem;">Questions? Ideas? Hit me up. Let's make this club legendary.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Matrix rain effect in background
+        const canvas = document.createElement('canvas');
+        canvas.style.position = 'fixed';
+        canvas.style.top = '0';
+        canvas.style.left = '0';
+        canvas.style.width = '100%';
+        canvas.style.height = '100%';
+        canvas.style.opacity = '0.05';
+        canvas.style.pointerEvents = 'none';
+        canvas.style.zIndex = '0';
+        document.body.insertBefore(canvas, document.body.firstChild);
+
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function draw() {
+            ctx.fillStyle = 'rgba(5, 8, 19, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#00ff41';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars[Math.floor(Math.random() * chars.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(draw, 50);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Random glitch effect on load
+        setTimeout(() => {
+            document.querySelector('h1').style.animation = 'glitch 0.3s';
+            setTimeout(() => {
+                document.querySelector('h1').style.animation = 'glitch 5s infinite';
+            }, 300);
+        }, 500);
+    </script>
+</body>
+</html>
